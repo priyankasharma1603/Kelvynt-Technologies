@@ -1,8 +1,10 @@
 import type { MetadataRoute } from 'next';
-import { getSiteUrl } from '@/lib/utils';
+import { resolveRequestSiteUrl } from '@/lib/request-site-url';
 
-export default function robots(): MetadataRoute.Robots {
-  const baseUrl = getSiteUrl();
+export const dynamic = 'force-dynamic';
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const baseUrl = await resolveRequestSiteUrl();
   return {
     rules: [
       {

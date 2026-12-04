@@ -25,6 +25,29 @@ export function slugify(value: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
+function isLocalhostUrl(url: string): boolean {
+  return /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?(\/|$)/i.test(url.trim());
+}
+
+function normalizeOrigin(url: string | undefined): string | null {
+  const trimmed = url?.trim().replace(/\/+$/, '');
+  return trimmed ? trimmed : null;
+}
+
 export function getSiteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, '');
+  const candidates = [
+    normalizeOrigin(process.env.NEXT_PUBLIC_SITE_URL),
+    normalizeOrigin(process.env.SITE_URL),
+    normalizeOrigin(process.env.URL),
+    normalizeOrigin(process.env.DEPLOY_PRIME_URL),
+  ].filter((v): v is string => Boolean(v));
+
+  if (process.env.NODE_ENV === 'production') {
+    const nonLocal = candidates.find((url) => !isLocalhostUrl(url));
+    if (nonLocal) {
+      return nonLocal;
+    }
+  }
+
+  return candidates[0] || 'http://localhost:3000';
 }

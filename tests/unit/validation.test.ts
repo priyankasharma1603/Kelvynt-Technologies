@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { formatDisplayDate, slugify } from '@/lib/utils';
+import { afterEach, describe, expect, it } from 'vitest';
+import { formatDisplayDate, getSiteUrl, slugify } from '@/lib/utils';
 import {
   collegeEnquirySchema,
   enquiryUpdateSchema,
@@ -10,6 +10,12 @@ import {
 } from '@/lib/validation/schemas';
 
 describe('Utility helpers', () => {
+  const originalEnv = { ...process.env };
+
+  afterEach(() => {
+    process.env = { ...originalEnv };
+  });
+
   it('slugifies arbitrary headings cleanly', () => {
     expect(slugify('  AI & Workflow Automation (2026)! ')).toBe('ai-workflow-automation-2026');
   });
@@ -17,6 +23,19 @@ describe('Utility helpers', () => {
   it('formats valid ISO date strings', () => {
     const formatted = formatDisplayDate('2026-12-03');
     expect(formatted).toContain('2026');
+  });
+
+  it('prefers non-localhost production URLs over localhost fallback in production', () => {
+    process.env = {
+      ...originalEnv,
+      NODE_ENV: 'production',
+      NEXT_PUBLIC_SITE_URL: 'http://localhost:3000',
+      URL: 'https://kelvynt.com/',
+    };
+    expect(getSiteUrl()).toBe('https://kelvynt.com');
+
+    process.env.NEXT_PUBLIC_SITE_URL = 'https://kelvent.com/';
+    expect(getSiteUrl()).toBe('https://kelvent.com');
   });
 });
 

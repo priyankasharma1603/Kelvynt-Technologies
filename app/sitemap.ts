@@ -5,10 +5,12 @@ import {
   getPublicPrograms,
   getPublicServices,
 } from '@/lib/cms/server-data';
-import { getSiteUrl } from '@/lib/utils';
+import { resolveRequestSiteUrl } from '@/lib/request-site-url';
+
+export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = getSiteUrl();
+  const baseUrl = await resolveRequestSiteUrl();
   const staticPaths = [
     '',
     '/about',

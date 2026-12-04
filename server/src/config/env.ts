@@ -1,11 +1,12 @@
 import dotenv from 'dotenv';
 import path from 'path';
+import { getSiteUrl } from '@/lib/utils';
 
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
 function buildAllowedOrigins(): string[] {
   const origins = new Set<string>();
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, '');
+  const siteUrl = getSiteUrl();
   origins.add(siteUrl);
 
   try {
@@ -47,7 +48,7 @@ export const env = {
     process.env.COOKIE_SECURE === 'false'
       ? false
       : process.env.COOKIE_SECURE === 'true' || process.env.NODE_ENV === 'production',
-  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, ''),
+  siteUrl: getSiteUrl(),
   allowedOrigins: buildAllowedOrigins(),
   adminSeedEmail: process.env.ADMIN_SEED_EMAIL || 'admin@kelvynt.local',
   adminSeedPassword: process.env.ADMIN_SEED_PASSWORD || 'ChangeMe!2026',

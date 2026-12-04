@@ -13,7 +13,9 @@ interface MetadataParams {
 
 export function buildPageMetadata(params: MetadataParams): Metadata {
   const baseUrl = getSiteUrl();
-  const canonicalUrl = `${baseUrl}${params.path.startsWith('/') ? params.path : `/${params.path}`}`;
+  const canonicalUrl = /^https?:\/\//i.test(params.path)
+    ? params.path
+    : `${baseUrl}${params.path.startsWith('/') ? params.path : `/${params.path}`}`;
   const ogImage = params.ogImage
     ? params.ogImage.startsWith('http')
       ? params.ogImage
