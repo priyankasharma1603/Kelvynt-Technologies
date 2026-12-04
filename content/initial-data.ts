@@ -209,13 +209,22 @@ export const initialSettings: SiteSettingsDTO = {
   ],
   contactInfo: {
     // SRS §4.6 & §13.4: Publish only verified email, phone/WhatsApp, address, and social links supplied by the company.
-    publicEmail: '',
-    publicPhone: '',
+    publicEmail: 'kelvynt.official@gmail.com',
+    publicPhone: '+91 6396869609',
     publicWhatsApp: '',
     businessAddress: '',
     serviceArea: '',
     operatingHours: '',
-    socialLinks: [],
+    socialLinks: [
+      {
+        label: 'LinkedIn',
+        url: 'https://www.linkedin.com/company/kelvynt-technology/',
+      },
+      {
+        label: 'Instagram',
+        url: 'https://www.instagram.com/we_are_kelvynt?jplx=MTc2aXZtcHdpYjJkdw==',
+      },
+    ],
   },
   formOptions: {
     serviceTypes: [

@@ -1,5 +1,6 @@
 'use client';
 
+import { Instagram, Linkedin, Mail, Phone } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { KelvyntLogo } from '@/components/brand/KelvyntLogo';
@@ -18,12 +19,21 @@ export function Footer({ settings, services, programs }: FooterProps) {
   }
 
   const { contactInfo } = settings;
-  const hasExplicitContact =
-    Boolean(contactInfo.publicEmail) ||
-    Boolean(contactInfo.publicPhone) ||
-    Boolean(contactInfo.publicWhatsApp) ||
-    Boolean(contactInfo.businessAddress) ||
-    Boolean(contactInfo.serviceArea);
+  const displayEmail = contactInfo.publicEmail || 'kelvynt.official@gmail.com';
+  const displayPhone = contactInfo.publicPhone || '+91 6396869609';
+  const socialLinks =
+    contactInfo.socialLinks && contactInfo.socialLinks.length > 0
+      ? contactInfo.socialLinks
+      : [
+          {
+            label: 'LinkedIn',
+            url: 'https://www.linkedin.com/company/kelvynt-technology/',
+          },
+          {
+            label: 'Instagram',
+            url: 'https://www.instagram.com/we_are_kelvynt?jplx=MTc2aXZtcHdpYjJkdw==',
+          },
+        ];
 
   const currentYear = new Date().getFullYear();
 
@@ -126,55 +136,58 @@ export function Footer({ settings, services, programs }: FooterProps) {
               </ul>
             </div>
 
-            <div className="space-y-2.5 border-t border-brand-dark-border pt-5 text-sm">
+            <div className="space-y-3 border-t border-brand-dark-border pt-5 text-sm">
               <h3 className="text-xs font-bold uppercase tracking-wider text-white">
                 Corporate Contact
               </h3>
-              {hasExplicitContact ? (
-                <div className="space-y-1.5 text-slate-300">
-                  {contactInfo.publicEmail && (
-                    <p>
-                      Email:{' '}
-                      <a
-                        href={`mailto:${contactInfo.publicEmail}`}
-                        className="text-brand-teal hover:underline"
-                      >
-                        {contactInfo.publicEmail}
-                      </a>
-                    </p>
-                  )}
-                  {contactInfo.publicPhone && <p>Phone: {contactInfo.publicPhone}</p>}
-                  {contactInfo.publicWhatsApp && <p>WhatsApp: {contactInfo.publicWhatsApp}</p>}
-                  {contactInfo.businessAddress && <p>{contactInfo.businessAddress}</p>}
-                  {contactInfo.serviceArea && <p>Service Area: {contactInfo.serviceArea}</p>}
-                  {contactInfo.operatingHours && <p>Hours: {contactInfo.operatingHours}</p>}
-                </div>
-              ) : (
-                <p className="text-xs leading-relaxed text-brand-slate">
-                  Verified company contact details appear once confirmed. Reach any department
-                  immediately via our{' '}
-                  <Link href="/contact" className="font-semibold text-brand-citrine hover:underline">
-                    verified enquiry desk
-                  </Link>
-                  .
+              <div className="space-y-2 text-slate-300">
+                <p>
+                  <a
+                    href={`mailto:${displayEmail}`}
+                    className="inline-flex items-center gap-2 text-brand-teal transition-colors hover:text-brand-citrine hover:underline"
+                  >
+                    <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{displayEmail}</span>
+                  </a>
                 </p>
-              )}
+                <p>
+                  <a
+                    href={`tel:${displayPhone.replace(/\s+/g, '')}`}
+                    className="inline-flex items-center gap-2 text-slate-200 transition-colors hover:text-brand-citrine hover:underline"
+                  >
+                    <Phone className="h-4 w-4 shrink-0 text-brand-teal" aria-hidden="true" />
+                    <span>{displayPhone}</span>
+                  </a>
+                </p>
+                {contactInfo.publicWhatsApp && <p>WhatsApp: {contactInfo.publicWhatsApp}</p>}
+                {contactInfo.businessAddress && <p>{contactInfo.businessAddress}</p>}
+                {contactInfo.serviceArea && <p>Service Area: {contactInfo.serviceArea}</p>}
+                {contactInfo.operatingHours && <p>Hours: {contactInfo.operatingHours}</p>}
+              </div>
 
-              {contactInfo.socialLinks && contactInfo.socialLinks.length > 0 && (
-                <div className="flex flex-wrap gap-3 pt-1">
-                  {contactInfo.socialLinks.map((social) => (
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                {socialLinks.map((social) => {
+                  const lower = social.label.toLowerCase();
+                  const Icon = lower.includes('linkedin')
+                    ? Linkedin
+                    : lower.includes('instagram')
+                      ? Instagram
+                      : null;
+                  return (
                     <a
                       key={social.label}
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-medium text-brand-teal hover:underline"
+                      aria-label={social.label}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-brand-dark-border bg-brand-charcoal/60 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-brand-teal hover:text-brand-teal"
                     >
-                      {social.label}
+                      {Icon && <Icon className="h-3.5 w-3.5" aria-hidden="true" />}
+                      <span>{social.label}</span>
                     </a>
-                  ))}
-                </div>
-              )}
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
