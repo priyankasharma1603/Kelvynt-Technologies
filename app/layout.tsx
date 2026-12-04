@@ -23,14 +23,32 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(baseUrl),
     title: {
-      default: `${settings.companyName} | ${settings.tagline}`,
+      default: `Web Development, Custom Software & AI Automation | ${settings.companyName}`,
       template: `%s`,
     },
     description: settings.seoDefaults.defaultDescription,
+    keywords: [
+      'web development company',
+      'custom software development',
+      'Next.js development',
+      'AI workflow automation',
+      'UI/UX design services',
+      'e-commerce development',
+      'tech career development program',
+      'college technical workshops',
+      'KELVYNT Technologies',
+    ],
+    icons: {
+      icon: '/icon.svg',
+      shortcut: '/icon.svg',
+    },
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+      : {}),
     openGraph: {
       type: 'website',
       siteName: settings.companyName,
-      title: `${settings.companyName} | ${settings.tagline}`,
+      title: `Web Development, Custom Software & AI Automation | ${settings.companyName}`,
       description: settings.seoDefaults.defaultDescription,
       images: ['/opengraph-image'],
     },

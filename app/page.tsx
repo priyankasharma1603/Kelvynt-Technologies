@@ -18,8 +18,17 @@ import { buildPageMetadata } from '@/lib/seo';
 export async function generateMetadata() {
   const settings = await getPublicSettings();
   return buildPageMetadata({
-    title: `${settings.companyName} | Engineering Tomorrow. Empowering People.`,
-    description: settings.seoDefaults.defaultDescription,
+    title: `Web Development, Custom Software & AI Automation | ${settings.companyName}`,
+    description:
+      'Full-stack web development, custom software, AI automation, UI/UX design & practical tech career development programs for businesses, startups & colleges.',
+    keywords: [
+      'web development services',
+      'custom software development company',
+      'AI automation solutions',
+      'Next.js web engineering',
+      'UI/UX product design',
+      'career development program',
+    ],
     path: '/',
   });
 }

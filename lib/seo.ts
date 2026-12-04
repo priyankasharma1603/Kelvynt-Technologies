@@ -8,6 +8,7 @@ interface MetadataParams {
   ogImage?: string;
   type?: 'website' | 'article';
   publishedTime?: string;
+  keywords?: string[];
   noIndex?: boolean;
 }
 
@@ -25,6 +26,7 @@ export function buildPageMetadata(params: MetadataParams): Metadata {
   return {
     title: params.title,
     description: params.description,
+    ...(params.keywords && params.keywords.length > 0 ? { keywords: params.keywords } : {}),
     alternates: {
       canonical: canonicalUrl,
     },
@@ -79,6 +81,11 @@ export function websiteJsonLd() {
     '@type': 'WebSite',
     name: 'KELVYNT Technologies',
     url: siteUrl,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${siteUrl}/insights?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
   };
 }
 
