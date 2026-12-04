@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none">
+  <rect width="800" height="420" fill="#060807"/>
+  <rect x="80" y="76" width="290" height="268" rx="14" fill="#1A1A1A" stroke="#D4DF55" stroke-opacity="0.45"/>
+  <text x="108" y="122" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#D4DF55">6 TECHNICAL TRACKS</text>
+  <rect x="108" y="146" width="234" height="34" rx="6" fill="#060807"/>
+  <rect x="108" y="192" width="234" height="34" rx="6" fill="#060807"/>
+  <rect x="108" y="238" width="234" height="34" rx="6" fill="#060807"/>
+  <rect x="108" y="284" width="234" height="34" rx="6" fill="#D4DF55"/>
+
+  <rect x="430" y="76" width="290" height="268" rx="14" fill="#1A1A1A" stroke="#2BBF9A" stroke-opacity="0.45"/>
+  <text x="458" y="122" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#2BBF9A">8 READINESS MODULES</text>
+  <rect x="458" y="146" width="234" height="34" rx="6" fill="#060807"/>
+  <rect x="458" y="192" width="234" height="34" rx="6" fill="#060807"/>
+  <rect x="458" y="238" width="234" height="34" rx="6" fill="#060807"/>
+  <rect x="458" y="284" width="234" height="34" rx="6" fill="#2BBF9A" fill-opacity="0.25"/>
+</svg>

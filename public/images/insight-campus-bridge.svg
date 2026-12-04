@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none">
+  <rect width="800" height="420" fill="#060807"/>
+  <rect x="70" y="88" width="280" height="244" rx="14" fill="#1A1A1A" stroke="#262B29"/>
+  <rect x="450" y="88" width="280" height="244" rx="14" fill="#1A1A1A" stroke="#262B29"/>
+  <path d="M350 210H450" stroke="#D4DF55" stroke-width="4" stroke-dasharray="8 8"/>
+  <circle cx="400" cy="210" r="24" fill="#2BBF9A"/>
+  <text x="116" y="216" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#F6F7F4">Campus Foundations</text>
+  <text x="498" y="216" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#D4DF55">Industry Readiness</text>
+</svg>

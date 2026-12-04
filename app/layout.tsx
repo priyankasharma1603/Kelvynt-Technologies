@@ -1,0 +1,70 @@
+import type { Metadata } from 'next';
+import { Manrope } from 'next/font/google';
+import type { ReactNode } from 'react';
+import { Footer } from '@/components/layout/Footer';
+import { Header } from '@/components/layout/Header';
+import { AppMotionProvider } from '@/components/motion/AppMotionProvider';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { getPublicPrograms, getPublicServices, getPublicSettings } from '@/lib/cms/server-data';
+import { organizationJsonLd, websiteJsonLd } from '@/lib/seo';
+import { getSiteUrl } from '@/lib/utils';
+import '@/styles/globals.css';
+
+// Brand Guidelines p.5 & SRS §2.4: Manrope primary typeface (variable font)
+const manrope = Manrope({
+  subsets: ['latin'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getPublicSettings();
+  const baseUrl = getSiteUrl();
+  return {
+    metadataBase: new URL(baseUrl),
+    title: {
+      default: `${settings.companyName} | ${settings.tagline}`,
+      template: `%s`,
+    },
+    description: settings.seoDefaults.defaultDescription,
+    openGraph: {
+      type: 'website',
+      siteName: settings.companyName,
+      title: `${settings.companyName} | ${settings.tagline}`,
+      description: settings.seoDefaults.defaultDescription,
+      images: ['/opengraph-image'],
+    },
+  };
+}
+
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const [settings, services, programs] = await Promise.all([
+    getPublicSettings(),
+    getPublicServices(),
+    getPublicPrograms(),
+  ]);
+
+  const socialUrls = (settings.contactInfo.socialLinks || []).map((s) => s.url).filter(Boolean);
+
+  return (
+    <html lang="en" className={manrope.variable}>
+      <body className="flex min-h-screen flex-col bg-brand-offwhite font-sans text-brand-charcoal antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-brand-citrine focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-brand-carbon"
+        >
+          Skip to main content
+        </a>
+        <JsonLd data={organizationJsonLd(settings.contactInfo.publicEmail, socialUrls)} />
+        <JsonLd data={websiteJsonLd()} />
+        <AppMotionProvider>
+          <Header settings={settings} services={services} />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer settings={settings} services={services} programs={programs} />
+        </AppMotionProvider>
+      </body>
+    </html>
+  );
+}

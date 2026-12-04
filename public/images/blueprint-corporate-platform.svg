@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <rect width="800" height="480" rx="16" fill="#060807"/>
+  <rect x="40" y="36" width="720" height="56" rx="10" fill="#1A1A1A" stroke="#262B29"/>
+  <rect x="64" y="54" width="120" height="20" rx="4" fill="#D4DF55"/>
+  <rect x="480" y="56" width="80" height="16" rx="4" fill="#2BBF9A" fill-opacity="0.35"/>
+  <rect x="576" y="56" width="80" height="16" rx="4" fill="#2BBF9A" fill-opacity="0.35"/>
+  <rect x="672" y="52" width="64" height="24" rx="6" fill="#D4DF55"/>
+
+  <rect x="40" y="118" width="345" height="190" rx="12" fill="#111413" stroke="#262B29" stroke-width="2"/>
+  <text x="64" y="152" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#D4DF55">VERTICAL 01 — TECHNOLOGY SERVICES</text>
+  <rect x="64" y="172" width="140" height="50" rx="8" fill="#1A1A1A" stroke="#2BBF9A" stroke-width="1.5"/>
+  <rect x="220" y="172" width="140" height="50" rx="8" fill="#1A1A1A" stroke="#2BBF9A" stroke-width="1.5"/>
+  <rect x="64" y="236" width="296" height="48" rx="8" fill="#D4DF55"/>
+  <text x="78" y="265" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#060807">Project Enquiry -> Validation -> MongoDB</text>
+
+  <rect x="415" y="118" width="345" height="190" rx="12" fill="#111413" stroke="#262B29" stroke-width="2"/>
+  <text x="439" y="152" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2BBF9A">VERTICAL 02 — CAREER DEVELOPMENT</text>
+  <rect x="439" y="172" width="140" height="50" rx="8" fill="#1A1A1A" stroke="#D4DF55" stroke-width="1.5"/>
+  <rect x="595" y="172" width="140" height="50" rx="8" fill="#1A1A1A" stroke="#D4DF55" stroke-width="1.5"/>
+  <rect x="439" y="236" width="296" height="48" rx="8" fill="#2BBF9A"/>
+  <text x="454" y="265" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#060807">Program / College Enquiry (No Student PII)</text>
+
+  <rect x="40" y="332" width="720" height="112" rx="12" fill="#1A1A1A" stroke="#262B29"/>
+  <text x="64" y="366" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#D4DF55">PROTECTED CORPORATE ADMIN &amp; PERSISTENCE BOUNDARY</text>
+  <rect x="64" y="384" width="210" height="38" rx="6" fill="#060807" stroke="#262B29"/>
+  <text x="80" y="407" font-family="system-ui, sans-serif" font-size="12" fill="#F6F7F4">Express API + RBAC Roles</text>
+  <rect x="294" y="384" width="210" height="38" rx="6" fill="#060807" stroke="#262B29"/>
+  <text x="310" y="407" font-family="system-ui, sans-serif" font-size="12" fill="#F6F7F4">MongoDB Corporate Store</text>
+  <rect x="524" y="384" width="210" height="38" rx="6" fill="#060807" stroke="#2BBF9A"/>
+  <text x="540" y="407" font-family="system-ui, sans-serif" font-size="12" fill="#2BBF9A">Private Attachment Vault</text>
+</svg>

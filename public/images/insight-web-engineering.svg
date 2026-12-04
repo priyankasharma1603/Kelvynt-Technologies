@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none">
+  <rect width="800" height="420" fill="#060807"/>
+  <circle cx="670" cy="90" r="140" fill="#D4DF55" fill-opacity="0.14"/>
+  <circle cx="150" cy="340" r="110" fill="#2BBF9A" fill-opacity="0.14"/>
+  <rect x="72" y="72" width="656" height="276" rx="14" fill="#1A1A1A" stroke="#2BBF9A" stroke-opacity="0.4"/>
+  <rect x="108" y="112" width="180" height="196" rx="10" fill="#060807"/>
+  <rect x="316" y="112" width="376" height="88" rx="10" fill="#D4DF55"/>
+  <rect x="316" y="220" width="176" height="88" rx="10" fill="#060807"/>
+  <rect x="516" y="220" width="176" height="88" rx="10" fill="#2BBF9A" fill-opacity="0.2" stroke="#2BBF9A"/>
+  <text x="132" y="156" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2BBF9A">NEXT.JS APP</text>
+  <text x="342" y="162" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#060807">Structured Corporate Architecture</text>
+  <text x="536" y="268" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2BBF9A">SEO + Speed</text>
+</svg>

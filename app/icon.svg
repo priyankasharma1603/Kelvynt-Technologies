@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="KELVYNT K Monogram">
+  <defs>
+    <linearGradient id="kelvyntGrad" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D4DF55"/>
+      <stop offset="55%" stop-color="#2BBF9A"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#060807"/>
+  <path d="M16 14L24 10V40L16 46V14Z" fill="url(#kelvyntGrad)"/>
+  <path d="M17 48C23 32 34 22 49 18L41 28C32 31 24 38 17 48Z" fill="url(#kelvyntGrad)"/>
+  <path d="M26 39C33 32 41 37 49 48H39C34 41 30 39 26 39Z" fill="#2BBF9A"/>
+</svg>
